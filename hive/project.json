@@ -46,6 +46,7 @@
   "kind": "common",
   "repetitions": 10,
   "timeout_seconds": 1800,
+  "options": {"code": "d13/n33"},
   "metrics": [
    "suspects",
    "outputs_compared",
