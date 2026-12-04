@@ -43,7 +43,8 @@ code (unit vectors in double precision) cannot turn a code accepted here into on
   plug-in with the hive's judge modules when `HIVE_JUDGE` names them).
 - `sandbox/`: where the project's own files run on your machine, and nowhere else.
 - `../.github/workflows/judge-check.yml`: on each pull request, the tests, then the hive's common judge on the tip
-  itself and on two made candidates (one that beats a test record, one that does not).
+  itself and on four made candidates (one that beats a test record, one that does not, a file that is not a code,
+  and a code worse than a tip that already beats its record).
 
 ## Sandbox
 

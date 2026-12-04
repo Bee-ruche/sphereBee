@@ -1,7 +1,8 @@
 # The judge's side of sphereBee, on each pull request: the verifier's tests (each refusal, the figure against decimal
 # arithmetic, the rounding edge, the plug-in with the hive's judge modules), the project's own check on every code of
 # codes/, then the hive's common judge end to end (bee/judge/judge_check.py): the tip itself, a made code that beats a
-# test record, one that does not, and a file that is not a code, each judged as a run of the hive judges it.
+# test record, one that does not, a file that is not a code, and a code worse than a tip that already beats its record,
+# each judged as a run of the hive judges it.
 #
 # The judge is Bee-ruche/hive's, at the commit .github/workflows/hive.yml runs: move both together (the check fails
 # when they differ). Nothing of a candidate runs anywhere: a code is data. This workflow holds no secret and reads
