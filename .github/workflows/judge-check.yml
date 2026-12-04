@@ -12,6 +12,9 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: judge-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   judge:
@@ -33,8 +36,9 @@ jobs:
         run: |
           judged="$(git -C protocol rev-parse HEAD)"
           runs="$(sed -n 's|^ *uses: Bee-ruche/hive/\.github/workflows/run\.yml@\([0-9a-f]\{40\}\)$|\1|p' project/.github/workflows/hive.yml)"
-          echo "this check judges with Bee-ruche/hive at $judged; hive.yml runs $runs"
-          [ "$judged" = "$runs" ] || { echo "::error::move this workflow's judge and hive.yml's commit together"; exit 1; }
+          next="$(sed -n 's|^ *uses: Bee-ruche/hive/\.github/workflows/next\.yml@\([0-9a-f]\{40\}\)$|\1|p' project/.github/workflows/hive.yml)"
+          echo "this check judges with Bee-ruche/hive at $judged; hive.yml runs $runs, and asks for the next run at $next"
+          [ "$judged" = "$runs" ] && [ "$judged" = "$next" ] || { echo "::error::move this workflow's judge and both of hive.yml's commits together"; exit 1; }
       - name: The verifier's and the plug-in's tests
         run: HIVE_JUDGE="$GITHUB_WORKSPACE/protocol/tools/judge" python3 -I -B project/bee/judge/test_sphere.py
       - name: The project's own check, on every code of codes/

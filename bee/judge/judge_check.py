@@ -60,32 +60,46 @@ def main(hive_root, tip, work):
             found.append((fig, data))
     (good_fig, good), (worse_fig, worse) = sorted(found)
     record = good_fig + 1   # good's excess is 0: it beats the record; worse's is above 0
+    # And a code worse than the tip by 10^-11 or more, for a tip that already beats its record (a case solved): its
+    # excess A is below 0, the gain 1 - B/A is then 1 or more for any B >= 0, and only sure_excess_e12 (B below A)
+    # keeps the goal from being met.
+    while True:
+        data = random_code(rng, d, n)
+        bad_fig = sphere.figure(sphere.parse(data, d, n))
+        if bad_fig >= tip_figure + 10:
+            break
+    behind = data
 
-    base = os.path.join(work, "base")
-    shutil.copytree(tip, base, symlinks=True)
-    records = os.path.join(base, "bee", "judge", "records.tsv")
-    with open(records, encoding="ascii") as f:
-        lines = [line for line in f if not line.startswith(f"{d}\t{n}\t")]
-    lines.append(f"{d}\t{n}\t{record}\t{sphere.text_e12(record)}\ttest record of judge_check.py\n")
-    with open(records, "w", encoding="ascii") as f:
-        f.writelines(lines)
-
-    def candidate(name, data):
+    def base_with(name, value):
         tree = os.path.join(work, name)
-        shutil.copytree(base, tree, symlinks=True)
+        shutil.copytree(tip, tree, symlinks=True)
+        records = os.path.join(tree, "bee", "judge", "records.tsv")
+        with open(records, encoding="ascii") as f:
+            lines = [line for line in f if not line.startswith(f"{d}\t{n}\t")]
+        lines.append(f"{d}\t{n}\t{value}\t{sphere.text_e12(value)}\ttest record of judge_check.py\n")
+        with open(records, "w", encoding="ascii") as f:
+            f.writelines(lines)
+        return tree
+
+    base, solved = base_with("base", record), base_with("solved", tip_figure + 10)   # solved: the tip's excess is -9
+
+    def candidate(name, data, under=None):
+        tree = os.path.join(work, name)
+        shutil.copytree(under or base, tree, symlinks=True)
         with open(os.path.join(tree, path), "wb") as f:
             f.write(data)
         return tree
 
-    cases = [("the tip itself", base, 0, False), ("a better code", candidate("good", good), 0, True),
-             ("a worse code", candidate("worse", worse), 0, False),
-             ("not a code", candidate("short", b"\n".join(good.split(b"\n")[:n - 1]) + b"\n"), 1, None)]
+    cases = [("the tip itself", base, base, 0, False), ("a better code", base, candidate("good", good), 0, True),
+             ("a worse code", base, candidate("worse", worse), 0, False),
+             ("not a code", base, candidate("short", b"\n".join(good.split(b"\n")[:n - 1]) + b"\n"), 1, None),
+             ("behind a tip that beats its record", solved, candidate("behind", behind, solved), 0, False)]
     judge = hive.common_judge(hive_root, options=(settings.get("options") or {}).items(),
                               repetitions=settings.get("repetitions", 10), workdir=None,
                               timeout=settings.get("timeout_seconds", 3600))
     failed = []
-    for label, tree, code, met in cases:
-        answer = judge(base, tree, task, "0" * 40, "1" * 40)
+    for label, under, tree, code, met in cases:
+        answer = judge(under, tree, task, "0" * 40, "1" * 40)
         report = answer.get("report") or {}
         goal = hive.goal_met(task, report) if answer.get("code") == 0 else None
         print(f"{label}: code {answer.get('code')}, figures {json.dumps(report, sort_keys=True)}, goal met: {goal}", flush=True)

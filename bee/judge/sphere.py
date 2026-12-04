@@ -19,7 +19,7 @@ rule rounds it UP to twelve decimal places; this verifier is stricter by SLACK: 
 with m >= 10^12 * cosine + SLACK_E12, i.e. the cosine plus 10^-14, rounded up to twelve decimals. A code is better than
 a record R (a whole number of 10^-12, as the table prints it) when its figure is R - 1 or less. The slack covers
 what the table's own storage changes (it keeps a code as unit vectors in double precision): reading each coordinate
-as the nearest double and normalising it moves a cosine by less than 10^-15 for d <= 32.
+as the nearest double and normalising it moves a cosine by a few 10^-15 at most for d <= 32.
 
 How it is computed. Every point is read as whole numbers (its coordinates times 10^k, k its longest fraction): exact.
 A first pass in floating point finds the largest cosine and every pair within SCREEN of it; the error of that pass is
@@ -143,10 +143,8 @@ def candidates(points):
         ui = unit[i]
         for j in range(i + 1, len(unit)):
             c = sum(map(operator.mul, ui, unit[j]))
-            if c >= best - SCREEN:
-                if c > best:
-                    best = c
-                    pairs = [(c2, i2, j2) for c2, i2, j2 in pairs if c2 >= best - SCREEN]
+            if c >= best - SCREEN:   # (kept as met, filtered once at the end: no pass over the list per new best)
+                best = max(best, c)
                 pairs.append((c, i, j))
     if best <= 0:
         raise Bad("no two points at an acute angle, which no code of more than twice the dimension can be")
