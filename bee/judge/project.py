@@ -1,0 +1,149 @@
+"""sphereBee's plug-in for the hive's common judge (docs/common-judge.md of Bee-ruche/hive).
+
+A candidate is one file of data, codes/d<d>/n<N>.txt: a spherical code, N points of R^d. Nothing of it runs. The
+common judge copies that file (SOURCES, set from the task's option « code ») into its build container, where the
+base's build script (bee/judge/build.sh) embeds its bytes, unread, into the base's harness (bee/judge/code.S, an
+.incbin; bee/judge/execution.c): the harness writes those bytes back as its output, in every mode. This plug-in,
+read from the base and run by the judge on the host, reads them from the frozen outputs and figures the code with
+bee/judge/sphere.py: exact whole-number arithmetic, no float in the verdict.
+
+The figure, excess_e12 (lower is better): the code's figure (sphere.py: its largest cosine plus 10^-14, rounded up to
+twelve decimals, in units of 10^-12) less the record's figure minus one. 0 or less: the code beats the record that
+bee/judge/records.tsv holds for its case, as the table's upload rule asks (smaller after rounding up). The tip's code
+for an open task does not beat it (excess A > 0), so the hive's gain, 1 - B / A, is 1 or more exactly when B <= 0: a
+task's goal is gain_excess_e12 >= 1, with sure_excess_e12 (the same exact figure at every repetition, B below A).
+
+What the judge refuses: a file that is not a code of its case (sphere.Bad: wrong count of points or coordinates,
+anything but plain decimals, a zero or far-from-unit point, two equal points, a file too large), with the reason in
+the verifier's own words. What is a failure to judge (the tip's side): the tip's own file for the task is not a code.
+"""
+
+import hashlib
+import importlib.util
+import os
+
+from inputs import Input, perturb
+from reading import JudgeError, Refusal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _sphere():
+    """sphere.py, beside this file in the base (the judge reads the plug-in from the base, never from a candidate)."""
+    spec = importlib.util.spec_from_file_location("sphere_bee_verifier", os.path.join(HERE, "sphere.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+sphere = _sphere()
+OUTPUT = "c"   # the harness's folder: c/<input>, the code's bytes, for every input, in every mode
+
+
+class Project:
+    NAME = "sphere"
+    PACKAGES = []
+    TOOLING = ["bee/judge"]
+    BASE_HEADERS = []
+    BUILD = "bee/judge/build.sh"
+    PREFIXES = ("sb_",)
+    ALLOWED = ()
+    SIDES = ("f",)
+    SCENARIOS = {"echo": "f"}
+    INSTRUCTIONS = ()
+    METRICS = [("excess_e12", "lower", "1e-12 of cosine above the record less one (0 or less beats it)")]
+    METHOD = {"excess_e12": ("bee/judge/sphere.py on the code's bytes as the harness gives them back: the largest cosine "
+                             "between two distinct normalised points, computed with whole numbers, plus 1e-14, rounded up to "
+                             "12 decimals, less (the record of bee/judge/records.tsv - 1e-12)")}
+
+    def __init__(self, options):
+        code = options.pop("code", None)
+        if options:
+            raise JudgeError("unknown options: " + ", ".join(sorted(options)))
+        self.figures, self.verified = {}, {}
+        if code is None:
+            # The hive makes the judge's image with no option (judge.py --image-only): the plug-in loads, names no file,
+            # and judges nothing. A judgement without the task's code finds no code to build (build.sh) and stops.
+            self.d = self.n = self.path = self.record = None
+            self.SOURCES, self.REQUIRED_SOURCES, self.VERIFICATION = [], [], {}
+            return
+        try:
+            self.d, self.n, self.path = sphere.code_path(code)
+            table = sphere.records(os.path.join(HERE, "records.tsv"))
+        except (sphere.Bad, OSError, ValueError) as why:
+            raise JudgeError(f"the task's option code or the records: {why}") from None
+        if (self.d, self.n) not in table:
+            raise JudgeError(f"bee/judge/records.tsv holds no record for dimension {self.d}, {self.n} points")
+        self.record = table[(self.d, self.n)]
+        self.SOURCES = [self.path]
+        self.REQUIRED_SOURCES = [self.path]
+        self.VERIFICATION = {"code": f"d{self.d}/n{self.n}", "record_e12": self.record}
+        # self.figures: sha256 of a code's bytes -> its excess (or the Bad it raised);
+        # self.verified: "A", "B" -> sha256 of the bytes each gave in verification.
+
+    def need_code(self):
+        if self.record is None:
+            raise JudgeError("the task names no code (its option code, d<dimension>/n<points>)")
+
+    # -------------------------------------------------------------- inputs (the harness ignores what they hold)
+
+    def corpus(self, tooling):
+        self.need_code()
+        return [("k000", b"sphere")]
+
+    def verification(self, rng, corpus):
+        return [Input("f", name, data, len(data)) for name, data in corpus + [("k001", rng.randbytes(8))]]
+
+    def repetition(self, rng, corpus):
+        return [Input("f", name, data, len(data)) for name, data in perturb(rng, corpus)]
+
+    def instructions(self, rng, corpus, prefix):
+        return []
+
+    # -------------------------------------------------------------- the figure
+
+    def excess(self, data):
+        """The excess of a code's bytes, computed once per distinct bytes; sphere.Bad if they are not a code."""
+        key = hashlib.sha256(data).hexdigest()
+        if key not in self.figures:
+            try:
+                self.figures[key] = sphere.excess(sphere.figure(sphere.parse(data, self.d, self.n)), self.record)
+            except sphere.Bad as why:
+                self.figures[key] = why
+        value = self.figures[key]
+        if isinstance(value, sphere.Bad):
+            raise value
+        return value
+
+    def code_of(self, outputs, root, inputs):
+        """The one code a variant's harness gave back in a mode: the same bytes for every input."""
+        found = {outputs.require("f", f"{root}{OUTPUT}/{e.name}") for e in inputs if e.side == "f"}
+        if len(found) != 1:
+            raise Refusal("the harness gave back different bytes for two inputs of one mode")
+        return found.pop()
+
+    def verify(self, a, b, inputs):
+        data_a, data_b = self.code_of(a, "", inputs), self.code_of(b, "", inputs)
+        try:
+            self.excess(data_a)
+        except sphere.Bad as why:
+            raise JudgeError(f"the tip's own {self.path} is not a code of its case: {why}") from None
+        try:
+            self.excess(data_b)
+        except sphere.Bad as why:
+            raise Refusal(f"{self.path} is not a code of its case: {why}") from None
+        self.verified = {"A": hashlib.sha256(data_a).hexdigest(), "B": hashlib.sha256(data_b).hexdigest()}
+        return sum(1 for e in inputs if e.side == "f")
+
+    def fixed(self, outputs, corpus):
+        return {"excess_e12": self.excess(self.code_of(outputs, "", [Input("f", name, d, len(d)) for name, d in corpus]))}
+
+    def scenario(self, s, a, b, inputs, measurement):
+        """Each output of the timed run is the code's bytes, the very bytes its variant gave in verification."""
+        data = self.code_of(b, f"{s}/", inputs)
+        key = hashlib.sha256(data).hexdigest()
+        if key not in self.verified.values():
+            if key == hashlib.sha256(self.code_of(a, f"{s}/", inputs)).hexdigest():
+                raise JudgeError("the tip's harness gave back other bytes in a timed run than in verification")
+            raise Refusal("the harness gave back other bytes in a timed run than in verification")
+        return {"excess_e12": self.excess(data)}, sum(1 for e in inputs if e.side == "f")

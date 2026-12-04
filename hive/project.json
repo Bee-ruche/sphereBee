@@ -1,0 +1,61 @@
+{
+ "protocol": 1,
+ "project": "sphere",
+ "repo": "Bee-ruche/sphereBee",
+ "branch": "hive",
+ "published": "main",
+ "paused": true,
+ "tasks": "hive/tasks.jsonl",
+ "check": "python3 -I -B bee/judge/sphere.py",
+ "protected": [
+  "bee/**",
+  ".github/**",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "LICENSE",
+  ".gitignore",
+  ".gitattributes"
+ ],
+ "backoff_hours": 2,
+ "deal_hours": 5,
+ "members": {
+  "only": [72140],
+  "deals_per_day": 5,
+  "most_active": 10
+ },
+ "models": [
+  "claude-fable-5-2",
+  "claude-opus-5-5",
+  "claude-sonnet-5-5",
+  "claude-haiku-5-5"
+ ],
+ "limits": {
+  "files": 1,
+  "file_bytes": 2097152,
+  "line_bytes": 1400,
+  "changed_lines": 2100
+ },
+ "cutter": {
+  "open": 6,
+  "floors": {
+   "gain_excess_e12": 1
+  }
+ },
+ "judge": {
+  "kind": "common",
+  "repetitions": 10,
+  "timeout_seconds": 1800,
+  "metrics": [
+   "suspects",
+   "outputs_compared",
+   "gain_excess_e12",
+   "sure_excess_e12",
+   "worse_excess_e12"
+  ],
+  "confirm": ["sure_excess_e12"],
+  "require": [
+   {"name": "suspects", "max": 0}
+  ]
+ }
+}
