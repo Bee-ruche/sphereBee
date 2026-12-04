@@ -1,0 +1,4 @@
+# The pin of the hive's run is the project's trust boundary (docs/hosting.md of Bee-ruche/hive): its maintainers review it.
+/.github/ @bidji29
+/bee/ @bidji29
+/hive/project.json @bidji29
