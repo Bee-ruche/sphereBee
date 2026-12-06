@@ -33,12 +33,11 @@ code (unit vectors in double precision) cannot turn a code accepted here into on
   embeds its bytes, unread, into the harness (`judge/code.S`, an `.incbin`; `judge/execution.c`), which writes them
   back unchanged in every mode. The plug-in, run by the judge on the host from the tip, reads them from the frozen
   outputs and figures them with `sphere.py`. Nothing of a candidate runs: it is data at every step.
-  The project's own option (`judge.options` in `hive/project.json`, `code` d13/n33) is the case the hive judges when
-  it names no task (`hive measure` judges the tip against itself so); a task's option `code` replaces it.
-  Its figure is `excess_e12`, the figure less (the record less one); the hive's gain `gain_excess_e12` = 1 - B / A is
-  1 or more exactly when the candidate's excess is 0 or less, since the tip's code of an open task does not beat its
-  record. Refused: a file that is not a code of its case, with the verifier's reason. A tip whose own file is not a
-  code is a failure to judge, not a refusal.
+  When the hive judges no task (the judge's image, `hive measure`), it gives the plug-in the options of the first open
+  task (`judge.options_task` may name another). Its figure is `excess_e12`, the figure less (the record less one),
+  exact (`EXACT`): the hive keeps `value_excess_e12` and `base_excess_e12`, and a task's goal is `value_excess_e12`
+  at most 0 with `sure_excess_e12` at least 1. Refused: a file that is not a code of its case, with the verifier's
+  reason. A tip whose own file is not a code is a failure to judge, not a refusal.
 - `judge/test_sphere.py`: the tests (each refusal, the figure against decimal arithmetic, the rounding edge, the
   plug-in with the hive's judge modules when `HIVE_JUDGE` names them).
 - `sandbox/`: where the project's own files run on your machine, and nowhere else.
