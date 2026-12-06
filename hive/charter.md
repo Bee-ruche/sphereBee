@@ -21,10 +21,12 @@ included), made stricter by 10^-14 so that the table's own storage of a code (un
 cannot turn an accepted code into a refused one.
 
 The judge's figure is `excess_e12`: the code's figure less the record's less one, in units of 10^-12; 0 or less beats
-the record. The tip's code for an open task never does (it is a random placeholder, or a worse code), so the hive's
-gain, `gain_excess_e12` = 1 - B / A, is 1 or more exactly when the candidate beats the record. Every task's goal is
-`gain_excess_e12` at least 1 with `sure_excess_e12` at least 1 (the same exact figure at each of the judge's
-repetitions). The floor (`cutter.floors`) is 1: a task that asks less than beating the record is no task here.
+the record. It is an exact figure (the plug-in's `EXACT`): the same whole number at each of the judge's repetitions,
+and the hive keeps the candidate's value, `value_excess_e12`, and the tip's, `base_excess_e12`. Every task's goal is
+`value_excess_e12` at most 0 with `sure_excess_e12` at least 1 (the candidate's excess below the tip's), and the
+project requires `value_excess_e12` at most 0 of every acceptance (`judge.require`), whatever a task says: a task that
+asks less than beating the record cannot be met. A case already beaten here can be asked again with the same goal:
+the candidate must then beat the tip's code as well as the record.
 
 **An acceptance here is not an entry in the table.** The table moves (it took thousands of new entries in 2026) and
 `bee/judge/records.tsv` is a snapshot of 2026-12-04. Sending an accepted code to the table is the founder's decision,

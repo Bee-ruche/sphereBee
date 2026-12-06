@@ -37,26 +37,24 @@
   "changed_lines": 2100
  },
  "cutter": {
-  "open": 6,
-  "floors": {
-   "gain_excess_e12": 1
-  }
+  "open": 6
  },
  "judge": {
   "kind": "common",
-  "repetitions": 10,
+  "repetitions": 2,
   "timeout_seconds": 600,
-  "options": {"code": "d13/n33"},
   "metrics": [
    "suspects",
    "outputs_compared",
-   "gain_excess_e12",
+   "value_excess_e12",
+   "base_excess_e12",
    "sure_excess_e12",
    "worse_excess_e12"
   ],
   "confirm": ["sure_excess_e12"],
   "require": [
-   {"name": "suspects", "max": 0}
+   {"name": "suspects", "max": 0},
+   {"name": "value_excess_e12", "max": 0}
   ]
  }
 }
