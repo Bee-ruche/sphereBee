@@ -9,6 +9,7 @@ one ray, a file too large; the figure is checked against an independent computat
 rounding edge: a code whose figure equals the record's is refused, one figure below is accepted."""
 
 import importlib.util
+import json
 import math
 import os
 import random
@@ -245,6 +246,34 @@ class TheRecords(unittest.TestCase):
                     sphere.code_path(f"d{d}/n{n}")
 
 
+class TheSettings(unittest.TestCase):
+    """What the hive holds every acceptance to: each task asks its case's excess at most 0 and below the tip's, on a
+    case the records hold and a file of that case; the project requires an excess at most 0 of every acceptance."""
+
+    ROOT = os.path.dirname(os.path.dirname(HERE))
+    GOAL = {"kind": "metric", "name": "value_excess_e12", "max": 0, "and": [{"name": "sure_excess_e12", "min": 1}]}
+
+    def test_the_project_requires_the_record_beaten(self):
+        with open(os.path.join(self.ROOT, "hive", "project.json"), encoding="utf-8") as f:
+            judge = json.load(f)["judge"]
+        self.assertIn({"name": "value_excess_e12", "max": 0}, judge["require"])
+        self.assertEqual(judge["confirm"], ["sure_excess_e12"])
+        self.assertTrue({"value_excess_e12", "sure_excess_e12", "worse_excess_e12"} <= set(judge["metrics"]))
+
+    def test_each_task(self):
+        table = sphere.records(os.path.join(HERE, "records.tsv"))
+        with open(os.path.join(self.ROOT, "hive", "tasks.jsonl"), encoding="utf-8") as f:
+            tasks = [json.loads(line) for line in f if line.strip()]
+        self.assertTrue(tasks)
+        for task in tasks:
+            d, n, path = sphere.code_path(task["options"]["code"])
+            self.assertEqual(task["goal"], self.GOAL, task["id"])
+            self.assertEqual(task["files"], [path], task["id"])
+            self.assertIn((d, n), table, task["id"])
+            self.assertIn(sphere.text_e12(table[(d, n)]), task["title"], task["id"])
+            self.assertIn(sphere.text_e12(table[(d, n)] - 1), task["context"], task["id"])
+
+
 # ------------------------------------------------------------------ the plug-in, with the hive's judge modules
 
 JUDGE = os.environ.get("HIVE_JUDGE")
@@ -285,13 +314,22 @@ class ThePlugin(unittest.TestCase):
     def test_options(self):
         p = self.module.Project({"code": "d4/n24"})
         self.assertEqual((p.SOURCES, p.record), (["codes/d4/n24.txt"], 500000000002))
+        self.assertEqual(p.EXACT, ("excess_e12",))   # the figure the hive keeps as value_ and base_
+        self.assertEqual([m[:2] for m in p.METRICS], [("excess_e12", "lower")])
         empty = self.module.Project({})   # the image is made with no option: the plug-in loads, and judges nothing
         self.assertEqual((empty.SOURCES, empty.REQUIRED_SOURCES), ([], []))
         with self.assertRaises(self.reading.JudgeError):
             empty.corpus("unused")
-        for options in ({"code": "d4/n25"}, {"code": "d4/n24", "other": "1"}, {"code": "x"}):
+        self.assertEqual(len(p.corpus("unused")), 1)
+        with self.assertRaises(self.reading.JudgeError):
+            self.module.Project({"code": "d4/n24", "other": "1"})
+        # A task whose code is wrong, or has no record, still lets the plug-in load (the image is made for every task),
+        # and fails when it is judged, at corpus(), before any figure.
+        for code, sources in (("d4/n25", ["codes/d4/n25.txt"]), ("x", []), ("d2/n10", [])):
+            broken = self.module.Project({"code": code})
+            self.assertEqual((broken.SOURCES, broken.record), (sources, None), code)
             with self.assertRaises(self.reading.JudgeError):
-                self.module.Project(dict(options))
+                broken.corpus("unused")
 
     def test_verify_and_figures(self):
         p = self.module.Project({"code": "d4/n24"})
