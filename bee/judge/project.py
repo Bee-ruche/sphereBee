@@ -64,29 +64,37 @@ class Project:
         if options:
             raise JudgeError("unknown options: " + ", ".join(sorted(options)))
         self.figures, self.verified = {}, {}
+        # The plug-in always loads: the hive also loads it to make the judge's image (with the options of one task, or
+        # none), and a task whose code is wrong, or has no record, must not stop the image for every task. What makes a
+        # task unusable is said when it is judged (need_code, from corpus(): a failure to judge, code 2, never an
+        # acceptance), never here.
+        self.d = self.n = self.path = self.record = None
+        self.SOURCES, self.REQUIRED_SOURCES, self.VERIFICATION = [], [], {}
+        self.unusable = "the task names no code (its option code, d<dimension>/n<points>)"
         if code is None:
-            # The hive makes the judge's image with no option (judge.py --image-only): the plug-in loads, names no file,
-            # and judges nothing. A judgement without the task's code finds no code to build (build.sh) and stops.
-            self.d = self.n = self.path = self.record = None
-            self.SOURCES, self.REQUIRED_SOURCES, self.VERIFICATION = [], [], {}
             return
         try:
             self.d, self.n, self.path = sphere.code_path(code)
+        except sphere.Bad as why:
+            self.unusable = f"the task's option code: {why}"
+            return
+        self.SOURCES, self.REQUIRED_SOURCES = [self.path], [self.path]
+        try:
             table = sphere.records(os.path.join(HERE, "records.tsv"))
-        except (sphere.Bad, OSError, ValueError) as why:
-            raise JudgeError(f"the task's option code or the records: {why}") from None
+        except (OSError, ValueError) as why:
+            self.unusable = f"bee/judge/records.tsv: {why}"
+            return
         if (self.d, self.n) not in table:
-            raise JudgeError(f"bee/judge/records.tsv holds no record for dimension {self.d}, {self.n} points")
-        self.record = table[(self.d, self.n)]
-        self.SOURCES = [self.path]
-        self.REQUIRED_SOURCES = [self.path]
+            self.unusable = f"bee/judge/records.tsv holds no record for dimension {self.d}, {self.n} points"
+            return
+        self.record, self.unusable = table[(self.d, self.n)], None
         self.VERIFICATION = {"code": f"d{self.d}/n{self.n}", "record_e12": self.record}
         # self.figures: sha256 of a code's bytes -> its excess (or the Bad it raised);
         # self.verified: "A", "B" -> sha256 of the bytes each gave in verification.
 
     def need_code(self):
-        if self.record is None:
-            raise JudgeError("the task names no code (its option code, d<dimension>/n<points>)")
+        if self.unusable is not None:
+            raise JudgeError(self.unusable)
 
     # -------------------------------------------------------------- inputs (the harness ignores what they hold)
 

@@ -320,9 +320,16 @@ class ThePlugin(unittest.TestCase):
         self.assertEqual((empty.SOURCES, empty.REQUIRED_SOURCES), ([], []))
         with self.assertRaises(self.reading.JudgeError):
             empty.corpus("unused")
-        for options in ({"code": "d4/n25"}, {"code": "d4/n24", "other": "1"}, {"code": "x"}):
+        self.assertEqual(len(p.corpus("unused")), 1)
+        with self.assertRaises(self.reading.JudgeError):
+            self.module.Project({"code": "d4/n24", "other": "1"})
+        # A task whose code is wrong, or has no record, still lets the plug-in load (the image is made for every task),
+        # and fails when it is judged, at corpus(), before any figure.
+        for code, sources in (("d4/n25", ["codes/d4/n25.txt"]), ("x", []), ("d2/n10", [])):
+            broken = self.module.Project({"code": code})
+            self.assertEqual((broken.SOURCES, broken.record), (sources, None), code)
             with self.assertRaises(self.reading.JudgeError):
-                self.module.Project(dict(options))
+                broken.corpus("unused")
 
     def test_verify_and_figures(self):
         p = self.module.Project({"code": "d4/n24"})
