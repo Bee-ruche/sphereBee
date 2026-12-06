@@ -9,9 +9,11 @@ bee/judge/sphere.py: exact whole-number arithmetic, no float in the verdict.
 
 The figure, excess_e12 (lower is better): the code's figure (sphere.py: its largest cosine plus 10^-14, rounded up to
 twelve decimals, in units of 10^-12) less the record's figure minus one. 0 or less: the code beats the record that
-bee/judge/records.tsv holds for its case, as the table's upload rule asks (smaller after rounding up). The tip's code
-for an open task does not beat it (excess A > 0), so the hive's gain, 1 - B / A, is 1 or more exactly when B <= 0: a
-task's goal is gain_excess_e12 >= 1, with sure_excess_e12 (the same exact figure at every repetition, B below A).
+bee/judge/records.tsv holds for its case, as the table's upload rule asks (smaller after rounding up). The figure is
+exact (EXACT, docs/common-judge.md, "Exact figures"): the same whole number at every repetition, or the judge stops;
+the hive keeps the candidate's value (value_excess_e12) and the tip's (base_excess_e12). A task's goal is
+value_excess_e12 <= 0 with sure_excess_e12 >= 1 (the candidate's excess below the tip's), and the project requires
+value_excess_e12 <= 0 of every acceptance whatever the task says.
 
 What the judge refuses: a file that is not a code of its case (sphere.Bad: wrong count of points or coordinates,
 anything but plain decimals, a zero or far-from-unit point, two equal points, a file too large), with the reason in
@@ -52,6 +54,7 @@ class Project:
     SCENARIOS = {"echo": "f"}
     INSTRUCTIONS = ()
     METRICS = [("excess_e12", "lower", "1e-12 of cosine above the record less one (0 or less beats it)")]
+    EXACT = ("excess_e12",)   # a whole number computed from the code's bytes alone: the same at every run
     METHOD = {"excess_e12": ("bee/judge/sphere.py on the code's bytes as the harness gives them back: the largest cosine "
                              "between two distinct normalised points, computed with whole numbers, plus 1e-14, rounded up to "
                              "12 decimals, less (the record of bee/judge/records.tsv - 1e-12)")}

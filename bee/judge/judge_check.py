@@ -6,8 +6,8 @@ candidates, each judged as a run of the hive judges it (hive.py's common_judge, 
 Run by .github/workflows/judge-check.yml after the judge's image is made (judge.py --image-only). Needs Docker, and
 root or sudo for mount, as the judge does. For one case (CASE), in a copy of the tip whose records.tsv holds a TEST
 record set between two made codes:
-  - the tip against itself: judged correct, and its goal not met (gain 0);
-  - a code better than the test record: correct, sure, and its goal met (gain at least 1);
+  - the tip against itself: judged correct, and its goal not met (not better than the tip);
+  - a code better than the test record: correct, sure, and its goal and the project's requirements met (excess 0);
   - a code worse than the test record but better than the tip: correct, its goal not met;
   - a file that is not a code (a point missing): refused (code 1).
 The made codes are random codes drawn here (seeded), never a code of the table. Exit 0 when every answer is the one
@@ -61,8 +61,7 @@ def main(hive_root, tip, work):
     (good_fig, good), (worse_fig, worse) = sorted(found)
     record = good_fig + 1   # good's excess is 0: it beats the record; worse's is above 0
     # And a code worse than the tip by 10^-11 or more, for a tip that already beats its record (a case solved): its
-    # excess A is below 0, the gain 1 - B/A is then 1 or more for any B >= 0, and only sure_excess_e12 (B below A)
-    # keeps the goal from being met.
+    # excess A is below 0 and B's above it; the goal (value_excess_e12 <= 0, sure_excess_e12 >= 1) is not met.
     while True:
         data = random_code(rng, d, n)
         bad_fig = sphere.figure(sphere.parse(data, d, n))
@@ -101,7 +100,9 @@ def main(hive_root, tip, work):
     for label, under, tree, code, met in cases:
         answer = judge(under, tree, task, "0" * 40, "1" * 40)
         report = answer.get("report") or {}
-        goal = hive.goal_met(task, report) if answer.get("code") == 0 else None
+        # As the run accepts: the task's goal and every requirement of the project (judge.require).
+        goal = (hive.goal_met(task, report) and all(hive.requirement_met(c, report) for c in settings.get("require") or ())) \
+            if answer.get("code") == 0 else None
         print(f"{label}: code {answer.get('code')}, figures {json.dumps(report, sort_keys=True)}, goal met: {goal}", flush=True)
         if answer.get("code") != code or goal is not met:
             failed.append(label)
