@@ -33,8 +33,8 @@ code (unit vectors in double precision) cannot turn a code accepted here into on
   embeds its bytes, unread, into the harness (`judge/code.S`, an `.incbin`; `judge/execution.c`), which writes them
   back unchanged in every mode. The plug-in, run by the judge on the host from the tip, reads them from the frozen
   outputs and figures them with `sphere.py`. Nothing of a candidate runs: it is data at every step.
-  When the hive judges no task (the judge's image, `hive measure`), it gives the plug-in the options of the first open
-  task (`judge.options_task` may name another). Its figure is `excess_e12`, the figure less (the record less one),
+  When the hive judges no task (the judge's image, `hive measure`, the judge check), it gives the plug-in the options
+  of the task `judge.options_task` names in `hive/project.json` (sphere-0001, code d9/n103). Its figure is `excess_e12`, the figure less (the record less one),
   exact (`EXACT`): the hive keeps `value_excess_e12` and `base_excess_e12`, and a task's goal is `value_excess_e12`
   at most 0 with `sure_excess_e12` at least 1. Refused: a file that is not a code of its case, with the verifier's
   reason. A tip whose own file is not a code is a failure to judge, not a refusal.
