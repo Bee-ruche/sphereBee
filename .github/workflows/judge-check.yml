@@ -4,10 +4,10 @@
 # - The hive's common judge at the commit .github/workflows/hive.yml runs: move the three together.
 # - The tip judged against itself as the hive's run judges it (the options of the task the hive's image uses).
 # - A known failure refused for its own reason: bee/judge/known-failure/ laid over the tip is a copy of the code of
-#   d9/n103 (the case of sphere-0001, the first open task, whose options the hive gives the judge here) whose line 2
-#   repeats line 1; bee/judge/known-failure.reason holds the verifier's words for it. When the task the hive's image
-#   uses names another code, this step fails until the known failure is that code's (a refusal for another reason, or
-#   none, fails).
+#   d9/n103 (the case of sphere-0001, the task hive/project.json names in judge.options_task, whose options the hive
+#   gives the judge here) whose line 2 repeats line 1; bee/judge/known-failure.reason holds the verifier's words for
+#   it. Should judge.options_task ever name another task, this step fails until the known failure is that task's code
+#   (a refusal for another reason, or none, fails).
 # - The project's own: the verifier's tests (each refusal, the figure against decimal arithmetic, the rounding edge,
 #   the plug-in with the hive's judge modules), the check over every code of codes/, and the hive's common judge end
 #   to end with the hive's goal (bee/judge/judge_check.py: a code that beats a test record, one that does not, a file

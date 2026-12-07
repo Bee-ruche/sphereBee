@@ -41,6 +41,7 @@
  },
  "judge": {
   "kind": "common",
+  "options_task": "sphere-0001",
   "repetitions": 2,
   "timeout_seconds": 600,
   "metrics": [

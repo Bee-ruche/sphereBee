@@ -273,6 +273,20 @@ class TheSettings(unittest.TestCase):
             self.assertIn(sphere.text_e12(table[(d, n)]), task["title"], task["id"])
             self.assertIn(sphere.text_e12(table[(d, n)] - 1), task["context"], task["id"])
 
+    def test_the_known_failure_is_the_options_task_code(self):
+        """The judge check lays bee/judge/known-failure/ over the tip and judges it with the options of the task that
+        judge.options_task names: its one file must be that task's code, else the check refuses it for another reason."""
+        with open(os.path.join(self.ROOT, "hive", "project.json"), encoding="utf-8") as f:
+            named = json.load(f)["judge"]["options_task"]
+        with open(os.path.join(self.ROOT, "hive", "tasks.jsonl"), encoding="utf-8") as f:
+            tasks = {task["id"]: task for task in (json.loads(line) for line in f if line.strip())}
+        self.assertIn(named, tasks)
+        _, _, path = sphere.code_path(tasks[named]["options"]["code"])
+        folder = os.path.join(HERE, "known-failure")
+        found = sorted(os.path.relpath(os.path.join(top, name), folder).replace(os.sep, "/")
+                       for top, _, names in os.walk(folder) for name in names)
+        self.assertEqual(found, [path])
+
 
 # ------------------------------------------------------------------ the plug-in, with the hive's judge modules
 
