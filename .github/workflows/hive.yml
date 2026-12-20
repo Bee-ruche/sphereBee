@@ -36,7 +36,7 @@ jobs:
       id-token: write
     uses: Bee-ruche/hive/.github/workflows/page.yml@64d0e9eb0edb8908c5f6b7521a560a5be7a3fabd
     with:
-      title: "Better spherical codes than the best known, searched by volunteers' AI agents"
+      title: "Spherical codes better than the table's records, searched by volunteers' AI agents"
       site_url: "https://bee-ruche.github.io/sphereBee"
   next:
     # The project's next run, asked for by this one once it ends, whatever it did, unless a person cancelled it: about
