@@ -29,7 +29,9 @@ asks less than beating the record cannot be met. A case already beaten here can 
 the candidate must then beat the tip's code as well as the record.
 
 **An acceptance here is not an entry in the table.** The table moves (it took thousands of new entries in 2026) and
-`bee/judge/records.tsv` is a snapshot of 2026-12-04. Sending an accepted code to the table is the founder's decision,
+`bee/judge/records.tsv` holds snapshots: 2026-12-04 for seven of the first twenty cases, 2026-12-22 for the
+other thirteen and the ten added later.
+The four codes accepted so far beat the values of 2026-12-04, and the table has moved since. Sending an accepted code to the table is the founder's decision,
 taken code by code, with its member's name or reference as the member chooses; nobody uploads anything to
 spherical-codes.org in the project's name without it.
 
@@ -46,7 +48,7 @@ spherical-codes.org in the project's name without it.
   dimensions, 33 to 188 points, none known optimal, none with a known exact construction (a minimal polynomial),
   none a kissing configuration or a case other public efforts work on. That choice is a guess: nothing measured that
   any of them can be beaten.
-- Case 12/165: its record, 0.318441316109, is that of the 166-point code (the table lists the 165-point case at that
+- Case 12/165, on 2026-12-04: its record, 0.318441316109, is that of the 166-point code (the table lists the 165-point case at that
   same value, and its plain table derives it from the 166-point entry): a 165-point code of its own may do better.
 
 ## Directions, in order

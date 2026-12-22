@@ -260,6 +260,26 @@ class TheSettings(unittest.TestCase):
         self.assertEqual(judge["confirm"], ["sure_excess_e12"])
         self.assertTrue({"value_excess_e12", "sure_excess_e12", "worse_excess_e12"} <= set(judge["metrics"]))
 
+    def quotes_its_row(self, task, table):
+        """A task still to do, or done, names its case's record as records.tsv holds it. A closed one is never dealt
+        again and keeps the words it was published with: its row may have been refreshed since."""
+        if task.get("closed") is True:
+            return
+        d, n, _ = sphere.code_path(task["options"]["code"])
+        self.assertIn(sphere.text_e12(table[(d, n)]), task["title"], task["id"])
+        self.assertIn(sphere.text_e12(table[(d, n)] - 1), task["context"], task["id"])
+
+    def test_a_stale_record_fails_unless_the_task_is_closed(self):
+        task = {"id": "t", "options": {"code": "d4/n24"}, "title": sphere.text_e12(500000000002),
+                "context": sphere.text_e12(500000000001)}
+        self.quotes_its_row(task, {(4, 24): 500000000002})
+        stale = {(4, 24): 500000000000}
+        with self.assertRaises(AssertionError):
+            self.quotes_its_row(task, stale)
+        with self.assertRaises(AssertionError):
+            self.quotes_its_row({**task, "closed": False}, stale)
+        self.quotes_its_row({**task, "closed": True}, stale)
+
     def test_each_task(self):
         table = sphere.records(os.path.join(HERE, "records.tsv"))
         with open(os.path.join(self.ROOT, "hive", "tasks.jsonl"), encoding="utf-8") as f:
@@ -270,8 +290,7 @@ class TheSettings(unittest.TestCase):
             self.assertEqual(task["goal"], self.GOAL, task["id"])
             self.assertEqual(task["files"], [path], task["id"])
             self.assertIn((d, n), table, task["id"])
-            self.assertIn(sphere.text_e12(table[(d, n)]), task["title"], task["id"])
-            self.assertIn(sphere.text_e12(table[(d, n)] - 1), task["context"], task["id"])
+            self.quotes_its_row(task, table)
 
     def test_the_known_failure_is_the_options_task_code(self):
         """The judge check lays bee/judge/known-failure/ over the tip and judges it with the options of the task that
