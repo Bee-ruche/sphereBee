@@ -28,7 +28,7 @@ code (unit vectors in double precision) cannot turn a code accepted here into on
 - `judge/sphere.py`: the verifier (Python's standard library alone). `python3 -I -B bee/judge/sphere.py` is the
   project's check: every code of `codes/` that `records.tsv` lists, its figure, and whether it beats its record.
 - `judge/records.tsv`: the record of each case of a task, from Henry Cohn's table on the date of its group of rows
-  (2026-12-04 for the first twenty, 2026-12-22 for the ten added later; numbers only, with
+  (2026-12-04 for seven of the first twenty, 2026-12-22 for the other thirteen and the ten added later; numbers only, with
   the case whose entry gives it: values derived from a code of more points or fewer dimensions count, as the table's
   upload rule says).
 - `judge/project.py`: the plug-in of the hive's common judge (`docs/common-judge.md` of Bee-ruche/hive). The task's
