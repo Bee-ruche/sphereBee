@@ -12,7 +12,7 @@ data, with exact arithmetic, and the hive records what it accepts on the branch 
 | --- | --- |
 | `codes/d<d>/n<N>.txt` | One code per case of a task: N lines of d decimal coordinates. A random placeholder until a code is accepted |
 | `bee/judge/sphere.py` | The verifier: reads a code, refuses anything that is not one, gives its figure with whole numbers only |
-| `bee/judge/records.tsv` | The record of each case, as the table gave it on 2026-12-04 (numbers only) |
+| `bee/judge/records.tsv` | The record of each case, as the table gave it: the first twenty on 2026-12-04, the ten added later on 2026-12-22 (numbers only) |
 | `bee/judge/` (the rest) | The plug-in, harness and build script through which the hive's common judge reads a code; the tests |
 | `bee/sandbox/` | The sandbox in which the project's own files run on a volunteer's machine |
 | `hive/` | The hive's settings, tasks and charter |
@@ -56,7 +56,9 @@ Work for the hive on Bee-ruche/sphereBee with me, one task now, on this machine 
 ## Credit
 
 The records in `bee/judge/records.tsv` are the values of Henry Cohn's table of spherical codes
-(https://spherical-codes.org/, its plain table, read on 2026-12-04; the data is archived at
+(https://spherical-codes.org/): the first twenty from its plain table, read on 2026-12-04, the ten added later from its
+front page, read on 2026-12-22. The four codes accepted so far beat the values of 2026-12-04, and the table has moved
+since. The data is archived at
 https://dspace.mit.edu/handle/1721.1/153543), each the work of the people the table credits for it. This repository
 holds those numbers only, never the table's codes. A code this project accepts is its member's own result; sending it
 to the table is the project's founder's decision, taken with the member.
