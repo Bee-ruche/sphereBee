@@ -1,5 +1,6 @@
 # sphereBee's records: for each case of a task, the value Henry Cohn's table of spherical codes
-# (https://spherical-codes.org/, plain table) gave on 2026-12-04, including values derived from other entries
+# (https://spherical-codes.org/) gave on the date of its group of rows. The first group, below, is from the plain
+# table on 2026-12-04; each later group says its own date in a comment. All include values derived from other entries
 # (a code of more points, or of fewer dimensions). Columns, separated by tabs: dimension, points, the record in
 # units of 1e-12 (the table's cosine rounded up to 12 decimals), the same as the table prints it, and the case
 # whose entry gives it. Numbers only: the table's codes are not copied here.

@@ -29,7 +29,8 @@ asks less than beating the record cannot be met. A case already beaten here can 
 the candidate must then beat the tip's code as well as the record.
 
 **An acceptance here is not an entry in the table.** The table moves (it took thousands of new entries in 2026) and
-`bee/judge/records.tsv` is a snapshot of 2026-12-04. Sending an accepted code to the table is the founder's decision,
+`bee/judge/records.tsv` holds snapshots: 2026-12-04 for the first twenty cases, 2026-12-22 for the ten added later.
+The four codes accepted so far beat the values of 2026-12-04, and the table has moved since. Sending an accepted code to the table is the founder's decision,
 taken code by code, with its member's name or reference as the member chooses; nobody uploads anything to
 spherical-codes.org in the project's name without it.
 
