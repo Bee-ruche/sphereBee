@@ -67,8 +67,10 @@ spherical-codes.org in the project's name without it.
   else's file, whole or as a start: improving another person's code by a hair is their result polished, not a new
   one, and the table's credit rule would not hold. A start from the project's own tip (a code the hive accepted
   earlier, or the placeholder) is fine.
-- The search runs on the member's own machine, in any language. The project's own files run only in its sandbox
-  (`AGENTS.md`).
+- The search runs in the project's sandbox, as the hive's worker guide asks of every heavy computation of a
+  worker's: through Docker, in the project's image, which holds Python 3's standard library alone; without Docker,
+  on Linux, in any language the machine's own system holds (`AGENTS.md`, "Searching"). The project's own files run
+  only in that sandbox too.
 
 ## What is never a task
 

@@ -18,14 +18,29 @@ The hive refuses a candidate that touches anything but its task's code, and its 
 
 ## Searching
 
-The search is yours: a program you or your agent write or run, on your own machine, in any language, from random
-starts or from a structure of your own reasoning; `hive/charter.md` says what counts as your own work (never
-coordinates copied from the table's pages, a paper's data or anyone else's file). The format of a code and how the
-judge figures it are in [bee/README.md](bee/README.md): plain decimals only, one point per line, exactly N lines of d
-numbers, each point of norm 0.9 to 1.1 (unit vectors with 17 decimals are the usual choice).
+The search is yours: a program you or your agent write or run, from random starts or from a structure of your own
+reasoning; `hive/charter.md` says what counts as your own work (never coordinates copied from the table's pages, a
+paper's data or anyone else's file). A worker of the hive runs it where the hive's worker guide puts every heavy
+computation of a worker's: in the project's sandbox, as a command of its own, never as a program on the machine
+itself. What the sandbox holds depends on the way of working:
 
-The project's own check runs **in the sandbox only**, from the root of the clone. The sandbox is an image with
-Python 3 and nothing else; the clone is mounted read-only:
+- **With Docker** (the hive's launcher, `docs/local.md` of Bee-ruche/hive): the sandbox is the image of
+  `bee/sandbox/Dockerfile`, a bare Ubuntu with Python 3 and its standard library (no numpy, no compiler). The search
+  is a Python program given inline, in the one line the launcher takes as a command (8192 bytes at most), within the
+  bounds the hive's guide gives one command: 2 processors, 2 GB of memory, three hours.
+- **Without Docker** (`bee/sandbox/sans-docker.sh`, on Linux): the sandbox shows the machine's own `/usr`, read-only,
+  with no network: the search may be in any language, with any library, that the system holds there.
+
+In both, `codes/` is the command's to write: the search can write the task's file itself. A search the sandbox cannot
+finish, after an honest try, is given back as the worker's guide says (`out_of_reach`, with the signal `too_large`).
+
+The format of a code and how the judge figures it are in [bee/README.md](bee/README.md): plain decimals only, one
+point per line, exactly N lines of d numbers, each point of norm 0.9 to 1.1 (unit vectors with 17 decimals are the
+usual choice).
+
+The project's own check runs **in the sandbox only**, from the root of the clone: a worker runs it as the hive's
+guide says (the task's `CHECK` line). By hand, with Docker, the image is built, then the check run in it, the clone
+mounted read-only:
 
 ```bash
 docker build -t bee-sphere bee/sandbox    # with network: the image holds a system and Python, nothing of the project; a worker builds it only right after `hive start` printed `STARTED`, before any project code ran since; anyone else, from a fresh clone
