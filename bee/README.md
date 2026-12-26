@@ -46,11 +46,12 @@ code (unit vectors in double precision) cannot turn a code accepted here into on
 - `sandbox/`: where the project's own files run on your machine, and nowhere else.
 - `judge/known-failure/` and `judge/known-failure.reason`: a candidate the judge must refuse (the code of d9/n103,
   its line 2 a copy of line 1) and the words of the verifier's reason for refusing it.
-- `../.github/workflows/judge-check.yml`: the hive's reference judge check, on each pull request and each push to
-  `main` and `hive`: the tip judged against itself and the known failure refused for its own reason, with the options
-  the hive's image uses; then the tests, the check over `codes/`, and the hive's common judge end to end on four made
-  candidates (one that beats a test record, one that does not, a file that is not a code, and a code worse than a tip
-  that already beats its record).
+- `../.github/workflows/judge-check.yml`: the hive's reference judge check as it stood on 6 December 2026 (its header
+  names the commit), on each pull request and each push to `main` and `hive`: the tip judged against itself and the
+  known failure refused for its own reason, with the options the hive's image uses; then the tests, the check over
+  `codes/`, and the hive's common judge end to end on five made candidates (one that beats a test record, one that
+  does not, a file that is not a code and, under a tip that already beats its record, a code worse than that tip and
+  one better).
 
 ## Sandbox
 

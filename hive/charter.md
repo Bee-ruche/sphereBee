@@ -48,8 +48,10 @@ spherical-codes.org in the project's name without it.
   dimensions, 33 to 188 points, none known optimal, none with a known exact construction (a minimal polynomial),
   none a kissing configuration or a case other public efforts work on. That choice is a guess: nothing measured that
   any of them can be beaten.
-- Case 12/165, on 2026-12-04: its record, 0.318441316109, is that of the 166-point code (the table lists the 165-point case at that
-  same value, and its plain table derives it from the 166-point entry): a 165-point code of its own may do better.
+- Case 12/165: on 2026-12-04 its record, 0.318441316109, was that of the 166-point code (the table listed the
+  165-point case at that same value, and its plain table derived it from the 166-point entry). Read again on
+  2026-12-22, the table held an entry of the case's own, 0.316888217650, the record `bee/judge/records.tsv` holds
+  for it now.
 
 ## Directions, in order
 
@@ -67,8 +69,10 @@ spherical-codes.org in the project's name without it.
   else's file, whole or as a start: improving another person's code by a hair is their result polished, not a new
   one, and the table's credit rule would not hold. A start from the project's own tip (a code the hive accepted
   earlier, or the placeholder) is fine.
-- The search runs on the member's own machine, in any language. The project's own files run only in its sandbox
-  (`AGENTS.md`).
+- The search runs in the project's sandbox, as the hive's worker guide asks of every heavy computation of a
+  worker's: through Docker, in the project's image, which holds Python 3's standard library alone; without Docker,
+  on Linux, in any language the machine's own system holds (`AGENTS.md`, "Searching"). The project's own files run
+  only in that sandbox too.
 
 ## What is never a task
 
