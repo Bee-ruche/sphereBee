@@ -1,6 +1,8 @@
 # sphereBee's check of its judge, on each pull request and each push to its two branches (docs/common-judge.md of
-# Bee-ruche/hive, "The project's judge check"): the hive's reference, examples/project/.github/workflows/judge-check.yml
-# at the commit the project's run names, copied whole, then the project's own checks as more steps written the same way.
+# Bee-ruche/hive, "The project's judge check"): the hive's reference, examples/project/.github/workflows/judge-check.yml,
+# copied whole as it stood at Bee-ruche/hive 997fd58 (6 December 2026), with the project's branches and the commit its
+# run names; then the project's own checks as more steps written the same way. The reference has changed since: the one
+# at the commit the project's run names is a later one.
 # - The hive's common judge at the commit .github/workflows/hive.yml runs: move the three together.
 # - The tip judged against itself as the hive's run judges it (the options of the task the hive's image uses).
 # - A known failure refused for its own reason: bee/judge/known-failure/ laid over the tip is a copy of the code of
