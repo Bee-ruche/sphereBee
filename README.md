@@ -58,8 +58,8 @@ Work for the hive on Bee-ruche/sphereBee with me, one task now, on this machine 
 The records in `bee/judge/records.tsv` are the values of Henry Cohn's table of spherical codes
 (https://spherical-codes.org/): seven of the first twenty from its plain table, read on 2026-12-04, the thirteen
 others, refreshed, and the ten added later from its front page, read on 2026-12-22. The four codes accepted so far beat the values of 2026-12-04, and the table has moved
-since. The data is archived at
-https://dspace.mit.edu/handle/1721.1/153543), each the work of the people the table credits for it. This repository
+since. The table's data is archived at
+https://dspace.mit.edu/handle/1721.1/153543; each record is the work of the people the table credits for it. This repository
 holds those numbers only, never the table's codes. A code this project accepts is its member's own result; sending it
 to the table is the project's founder's decision, taken with the member.
 

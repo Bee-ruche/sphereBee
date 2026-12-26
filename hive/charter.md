@@ -48,8 +48,10 @@ spherical-codes.org in the project's name without it.
   dimensions, 33 to 188 points, none known optimal, none with a known exact construction (a minimal polynomial),
   none a kissing configuration or a case other public efforts work on. That choice is a guess: nothing measured that
   any of them can be beaten.
-- Case 12/165, on 2026-12-04: its record, 0.318441316109, is that of the 166-point code (the table lists the 165-point case at that
-  same value, and its plain table derives it from the 166-point entry): a 165-point code of its own may do better.
+- Case 12/165: on 2026-12-04 its record, 0.318441316109, was that of the 166-point code (the table listed the
+  165-point case at that same value, and its plain table derived it from the 166-point entry). Read again on
+  2026-12-22, the table held an entry of the case's own, 0.316888217650, the record `bee/judge/records.tsv` holds
+  for it now.
 
 ## Directions, in order
 
