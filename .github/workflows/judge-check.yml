@@ -13,8 +13,8 @@
 # - The project's own: the verifier's tests (each refusal, the figure against decimal arithmetic, the rounding edge,
 #   the plug-in with the hive's judge modules), the check over every code of codes/, and the hive's common judge end
 #   to end with the hive's goal (bee/judge/judge_check.py: a code that beats a test record, one that does not, a file
-#   that is not a code, a code worse than a tip that already beats its record). Nothing of a candidate runs: a code
-#   is data.
+#   that is not a code, a code worse than a tip that already beats its record, and one better than it). Nothing of
+#   a candidate runs: a code is data.
 # Every check fails the job:
 # - every step runs under bash, and its first line is set -euo pipefail: a command that fails, a variable never set,
 #   or a failure anywhere in a pipe ends the step, and the step fails the job;
