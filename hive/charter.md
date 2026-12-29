@@ -71,7 +71,7 @@ spherical-codes.org in the project's name without it.
   earlier, or the placeholder) is fine.
 - The search runs in the project's sandbox, as the hive's worker guide asks of every heavy computation of a
   worker's: through Docker, in the project's image, which holds Python 3's standard library and gcc; without Docker,
-  on Linux, in any language the machine's own system holds (`AGENTS.md`, "Searching"). The project's own files run
+  on Linux, in any language the machine's own system holds (`bee/README.md`, "Searching"). The project's own files run
   only in that sandbox too.
 
 ## What is never a task

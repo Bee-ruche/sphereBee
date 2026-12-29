@@ -22,27 +22,7 @@ The search is yours: a program you or your agent write or run, from random start
 reasoning; `hive/charter.md` says what counts as your own work (never coordinates copied from the table's pages, a
 paper's data or anyone else's file). A worker of the hive runs it where the hive's worker guide puts every heavy
 computation of a worker's: in the project's sandbox, as a command of its own, never as a program on the machine
-itself. What the sandbox holds depends on the way of working:
-
-- **With Docker** (the hive's launcher, `docs/local.md` of Bee-ruche/hive): the sandbox is the image of
-  `bee/sandbox/Dockerfile`, a bare Ubuntu with Python 3 and its standard library, and gcc with the C library (no
-  numpy). The search is a program given inline, in the one line the launcher takes as a command (8192 bytes at most),
-  within the bounds the hive's guide gives one command: 2 processors, 2 GB of memory, three hours. **Write its loops in
-  C**: the largest product over all pairs of 101 points in 15 dimensions takes 3.1 ms in Python and 0.05 ms in C, so up
-  to sixty times as many starts in the same three hours. `/tmp` is where the program is built and run:
-
-  ```bash
-  sh -c 'printf %s "int main(void) { double x = sqrt(2); printf(\"%.17f\n\", x); }" | gcc -O3 -march=native -include stdio.h -include stdlib.h -include math.h -x c - -o /tmp/search -lm && /tmp/search'
-  ```
-
-  The program is one line, so each header is an `-include` of the command; a `"` of it is written `\"`, and a single
-  quote `'\''`. Keep `printf %s`: this shell's `echo` would turn `\n` into a new line before gcc reads it.
-
-- **Without Docker** (`bee/sandbox/sans-docker.sh`, on Linux): the sandbox shows the machine's own `/usr`, read-only,
-  with no network: the search may be in any language, with any library, that the system holds there.
-
-In both, `codes/` is the command's to write: the search can write the task's file itself. A search the sandbox cannot
-finish, after an honest try, is given back as the worker's guide says (`out_of_reach`, with the signal `too_large`).
+itself. What the sandbox holds, and how to write a search it runs fast, are in [bee/README.md](bee/README.md), "Searching".
 
 The format of a code and how the judge figures it are in [bee/README.md](bee/README.md): plain decimals only, one
 point per line, exactly N lines of d numbers, each point of norm 0.9 to 1.1 (unit vectors with 17 decimals are the
