@@ -57,7 +57,7 @@ code (unit vectors in double precision) cannot turn a code accepted here into on
 
 Two forms, the same as for every project of the hive:
 
-- **The image** (`sandbox/Dockerfile`): Ubuntu and Python 3. `AGENTS.md` gives the two commands: build the image (with
+- **The image** (`sandbox/Dockerfile`): Ubuntu, Python 3 and gcc. `AGENTS.md` gives the two commands: build the image (with
   network; it holds nothing of the project), then run the check in it without network, the clone mounted read-only.
 - **Without Docker** (`sandbox/sans-docker.sh <command>`, Linux): no network, none of your environment, an empty home;
   the work tree is the one writable place, but for its guarded paths, read-only there: `.git` (its history only),

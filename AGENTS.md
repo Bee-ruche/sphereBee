@@ -25,9 +25,19 @@ computation of a worker's: in the project's sandbox, as a command of its own, ne
 itself. What the sandbox holds depends on the way of working:
 
 - **With Docker** (the hive's launcher, `docs/local.md` of Bee-ruche/hive): the sandbox is the image of
-  `bee/sandbox/Dockerfile`, a bare Ubuntu with Python 3 and its standard library (no numpy, no compiler). The search
-  is a Python program given inline, in the one line the launcher takes as a command (8192 bytes at most), within the
-  bounds the hive's guide gives one command: 2 processors, 2 GB of memory, three hours.
+  `bee/sandbox/Dockerfile`, a bare Ubuntu with Python 3 and its standard library, and gcc with the C library (no
+  numpy). The search is a program given inline, in the one line the launcher takes as a command (8192 bytes at most),
+  within the bounds the hive's guide gives one command: 2 processors, 2 GB of memory, three hours. **Write its loops in
+  C**: the largest product over all pairs of 101 points in 15 dimensions takes 3.1 ms in Python and 0.05 ms in C, so up
+  to sixty times as many starts in the same three hours. `/tmp` is where the program is built and run:
+
+  ```bash
+  sh -c 'printf %s "int main(void) { double x = sqrt(2); printf(\"%.17f\n\", x); }" | gcc -O3 -march=native -include stdio.h -include stdlib.h -include math.h -x c - -o /tmp/search -lm && /tmp/search'
+  ```
+
+  The program is one line, so each header is an `-include` of the command; a `"` of it is written `\"`, and a single
+  quote `'\''`. Keep `printf %s`: this shell's `echo` would turn `\n` into a new line before gcc reads it.
+
 - **Without Docker** (`bee/sandbox/sans-docker.sh`, on Linux): the sandbox shows the machine's own `/usr`, read-only,
   with no network: the search may be in any language, with any library, that the system holds there.
 
@@ -43,7 +53,7 @@ guide says (the task's `CHECK` line). By hand, with Docker, the image is built, 
 mounted read-only:
 
 ```bash
-docker build -t bee-sphere bee/sandbox    # with network: the image holds a system and Python, nothing of the project; a worker builds it only right after `hive start` printed `STARTED`, before any project code ran since; anyone else, from a fresh clone
+docker build -t bee-sphere bee/sandbox    # with network: the image holds a system, Python and gcc, nothing of the project; a worker builds it only right after `hive start` printed `STARTED`, before any project code ran since; anyone else, from a fresh clone
 docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 \
   --tmpfs /tmp:rw,size=64m -e HOME=/tmp \
   --mount type=bind,source="$PWD",target=/work,readonly -w /work bee-sphere python3 -I -B bee/judge/sphere.py
