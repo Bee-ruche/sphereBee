@@ -21,6 +21,31 @@ the table prints it) when its figure is R - 1 or less. The table's own rule is t
 decimals, strictly below the current value; the 10^-14 more makes this one stricter, so that the table's storage of a
 code (unit vectors in double precision) cannot turn a code accepted here into one it refuses.
 
+## Searching
+
+A worker runs its search in the project's sandbox, as a command of its own, never as a program on the machine itself.
+What the sandbox holds depends on the way of working:
+
+- **With Docker** (the hive's launcher, `docs/local.md` of Bee-ruche/hive): the sandbox is the image of
+  `bee/sandbox/Dockerfile`, a bare Ubuntu with Python 3 and its standard library, and gcc with the C library (no
+  numpy). The search is a program given inline, in the one line the launcher takes as a command (8192 bytes at most),
+  within the bounds the hive's guide gives one command: 2 processors, 2 GB of memory, three hours. **Write its loops in
+  C**: the largest product over all pairs of 101 points in 15 dimensions takes 3.1 ms in Python and 0.05 ms in C, so up
+  to sixty times as many starts in the same three hours. `/tmp` is where the program is built and run:
+
+  ```bash
+  sh -c 'printf %s "int main(void) { double x = sqrt(2); printf(\"%.17f\n\", x); }" | gcc -O3 -march=native -include stdio.h -include stdlib.h -include math.h -x c - -o /tmp/search -lm && /tmp/search'
+  ```
+
+  The program is one line, so each header is an `-include` of the command; a `"` of it is written `\"`, and a single
+  quote `'\''`. Keep `printf %s`: this shell's `echo` would turn `\n` into a new line before gcc reads it.
+
+- **Without Docker** (`bee/sandbox/sans-docker.sh`, on Linux): the sandbox shows the machine's own `/usr`, read-only,
+  with no network: the search may be in any language, with any library, that the system holds there.
+
+In both, `codes/` is the command's to write: the search can write the task's file itself. A search the sandbox cannot
+finish, after an honest try, is given back as the worker's guide says (`out_of_reach`, with the signal `too_large`).
+
 ## The files
 
 - `check_table.py`: run by hand, outside the judge and every workflow: `python3 -I -B bee/check_table.py` lists the rows
