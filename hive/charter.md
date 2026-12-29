@@ -70,7 +70,7 @@ spherical-codes.org in the project's name without it.
   one, and the table's credit rule would not hold. A start from the project's own tip (a code the hive accepted
   earlier, or the placeholder) is fine.
 - The search runs in the project's sandbox, as the hive's worker guide asks of every heavy computation of a
-  worker's: through Docker, in the project's image, which holds Python 3's standard library alone; without Docker,
+  worker's: through Docker, in the project's image, which holds Python 3's standard library and gcc; without Docker,
   on Linux, in any language the machine's own system holds (`AGENTS.md`, "Searching"). The project's own files run
   only in that sandbox too.
 
