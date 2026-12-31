@@ -21,21 +21,22 @@ How a code is read and figured is in [bee/README.md](bee/README.md); what counts
 acceptance here means for the table, in [hive/charter.md](hive/charter.md). To take part, the hive's
 [docs/join.md](https://github.com/Bee-ruche/hive/blob/main/docs/join.md) says how; the project is open by invitation.
 
-## Where it stands (30 December 2026)
+## Where it stands (31 December 2026)
 
-Four codes accepted, each of them below the table's record of 4 December 2026 for its case. The table has since passed
-all four, so none is a record today:
+Five codes accepted, each of them below the table's record for its case as `bee/judge/records.tsv` holds it. The last
+one, 110 points in 17 dimensions, is still below the table; the table has passed the other four:
 
-| Dimension, points | Record of 4 December | Accepted here | The table on 30 December |
+| Dimension, points | Record held here (its date) | Accepted here | The table on 31 December |
 | --- | --- | --- | --- |
-| 9, 129 | 0.422311942725 | 0.422251417385 (6 December) | 0.422011523504 (its 130-point code) |
-| 15, 63 | 0.129675225483 | 0.129674059547 (6 December) | 0.129672953622 |
-| 15, 101 | 0.197669703738 | 0.197198600460 (10 December) | 0.197197415614 (its 108-point code) |
-| 16, 59 | 0.115465967185 | 0.115465689239 (7 December) | 0.115465064981 |
+| 9, 129 | 0.422311942725 (4 December) | 0.422251417385 (6 December) | 0.422011523504 (its 130-point code) |
+| 15, 63 | 0.129675225483 (4 December) | 0.129674059547 (6 December) | 0.129672953622 |
+| 15, 101 | 0.197669703738 (4 December) | 0.197198600460 (10 December) | 0.197197415614 (its 108-point code) |
+| 16, 59 | 0.115465967185 (4 December) | 0.115465689239 (7 December) | 0.115465064981 |
+| 17, 110 | 0.178940260617 (22 December) | 0.178887593058 (31 December) | 0.178940260617 (its 111-point code) |
 
 `python3 -I -B bee/judge/sphere.py` gives the figures of the third column, and `python3 -I -B bee/check_table.py`
-lists the cases for which the table is now below the value `bee/judge/records.tsv` holds: these four, and cases whose
-task is closed.
+lists the cases for which the table is now below the value `bee/judge/records.tsv` holds: the first four, and cases
+whose task is closed.
 
 ## Taking part
 
@@ -74,8 +75,8 @@ Work for the hive on Bee-ruche/sphereBee with me, one task now, on this machine 
 The records in `bee/judge/records.tsv` are the values of Henry Cohn's table of spherical codes
 (https://spherical-codes.org/): seven of the first twenty from its plain table, read on 2026-12-04, the thirteen
 others, refreshed, and seven of the ten added later from its front page, read on 2026-12-22, and the other three from
-it too, read on 2026-12-30. The four codes accepted so far beat the values of 2026-12-04, and the table has passed
-them since. The table's data is archived at https://dspace.mit.edu/handle/1721.1/153543; each record is the work of
+it too, read on 2026-12-30. The first four codes accepted beat the values of 2026-12-04, and the table has
+passed them since; the fifth beats the value of 2026-12-22, which the table still gave on 2026-12-31. The table's data is archived at https://dspace.mit.edu/handle/1721.1/153543; each record is the work of
 the people the table credits for it. This repository holds those numbers only, never the table's codes. A code this
 project accepts is its member's own result; sending it to the table is the project's founder's decision, taken with
 the member.

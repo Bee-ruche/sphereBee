@@ -31,7 +31,8 @@ the candidate must then beat the tip's code as well as the record.
 **An acceptance here is not an entry in the table.** The table moves (it took thousands of new entries in 2026) and
 `bee/judge/records.tsv` holds snapshots: 2026-12-04 for seven of the first twenty cases, 2026-12-22 for the
 other thirteen and for seven of the ten added later, 2026-12-30 for the other three.
-The four codes accepted so far beat the values of 2026-12-04, and by 2026-12-30 the table had passed all four. Sending an accepted code to the table is the founder's decision,
+The first four codes accepted beat the values of 2026-12-04, and by 2026-12-30 the table had passed all four. The
+fifth (17 dimensions, 110 points) beats the value of 2026-12-22, which the table still gave on 2026-12-31. Sending an accepted code to the table is the founder's decision,
 taken code by code, with its member's name or reference as the member chooses; nobody uploads anything to
 spherical-codes.org in the project's name without it.
 
