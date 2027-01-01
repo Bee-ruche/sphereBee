@@ -23,10 +23,12 @@ acceptance here means for the table, in [hive/charter.md](hive/charter.md). To t
 
 ## Where it stands (1 January 2027)
 
-Six codes accepted, each of them below the table's record for its case as `bee/judge/records.tsv` holds it. Two stand
-against the table as it reads today: 110 points in 17 dimensions is the table's own entry for its case since
-31 December, and 92 points in 17 dimensions, the last one, is below the table's value, which comes from a 93-point
-code; it has not been sent to the table. The table has passed the other four:
+Seven codes accepted, each of them below the table's record for its case as `bee/judge/records.tsv` holds it. Three
+stand against the table as it reads today: 110 points in 17 dimensions is the table's own entry for its case since
+31 December; 92 points in 17 dimensions and 73 points in 9 dimensions, the last one, are below the table's values,
+which come from a 93-point and a 74-point code; neither has been sent to the table. The last one is also below the
+table's value for 72 points in 9 dimensions, 0.327983807323: any 72 of its points do better. The table has passed the
+other four:
 
 | Dimension, points | Record held here (its date) | Accepted here | The table on 1 January |
 | --- | --- | --- | --- |
@@ -36,10 +38,11 @@ code; it has not been sent to the table. The table has passed the other four:
 | 16, 59 | 0.115465967185 (4 December) | 0.115465689239 (7 December) | 0.115465064981 |
 | 17, 110 | 0.178940260617 (22 December) | 0.178887593058 (31 December) | 0.178887593058 (this code) |
 | 17, 92 | 0.165769115717 (22 December) | 0.165719472034 (1 January) | 0.165769115717 (its 93-point code) |
+| 9, 73 | 0.328655902765 (22 December) | 0.327178010479 (1 January) | 0.328655902765 (its 74-point code) |
 
 `python3 -I -B bee/judge/sphere.py` gives the figures of the third column, and `python3 -I -B bee/check_table.py`
-lists the cases for which the table is now below the value `bee/judge/records.tsv` holds: the first five, and cases whose
-task is closed.
+lists the cases for which the table is now below the value `bee/judge/records.tsv` holds: the first five, cases whose
+task is closed, and 111 points in 19 dimensions, whose task is open.
 
 ## Taking part
 
@@ -80,8 +83,8 @@ The records in `bee/judge/records.tsv` are the values of Henry Cohn's table of s
 others, refreshed, and seven of the ten added later from its front page, read on 2026-12-22, and the other three from
 it too, read on 2026-12-30. The first four codes accepted beat the values of 2026-12-04, and the table has
 passed them since; the fifth beats the value of 2026-12-22, and the table holds it since 2026-12-31,
-credited to its member with this repository's address; the sixth beats the value of 2026-12-22 too, which the table still
-gave on 2027-01-01. The table's data is archived at https://dspace.mit.edu/handle/1721.1/153543; each record is the work of
+credited to its member with this repository's address; the sixth and the seventh beat the values of 2026-12-22 too, which the table
+still gave on 2027-01-01. The table's data is archived at https://dspace.mit.edu/handle/1721.1/153543; each record is the work of
 the people the table credits for it. This repository holds those numbers only, never the table's codes. A code this
 project accepts is its member's own result; sending it to the table is the project's founder's decision, taken with
 the member.
