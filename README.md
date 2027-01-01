@@ -24,7 +24,8 @@ acceptance here means for the table, in [hive/charter.md](hive/charter.md). To t
 ## Where it stands (31 December 2026)
 
 Five codes accepted, each of them below the table's record for its case as `bee/judge/records.tsv` holds it. The last
-one, 110 points in 17 dimensions, is still below the table; the table has passed the other four:
+one, 110 points in 17 dimensions, is the table's own entry for its case since 31 December; the table has passed the
+other four:
 
 | Dimension, points | Record held here (its date) | Accepted here | The table on 31 December |
 | --- | --- | --- | --- |
@@ -32,11 +33,11 @@ one, 110 points in 17 dimensions, is still below the table; the table has passed
 | 15, 63 | 0.129675225483 (4 December) | 0.129674059547 (6 December) | 0.129672953622 |
 | 15, 101 | 0.197669703738 (4 December) | 0.197198600460 (10 December) | 0.197197415614 (its 108-point code) |
 | 16, 59 | 0.115465967185 (4 December) | 0.115465689239 (7 December) | 0.115465064981 |
-| 17, 110 | 0.178940260617 (22 December) | 0.178887593058 (31 December) | 0.178940260617 (its 111-point code) |
+| 17, 110 | 0.178940260617 (22 December) | 0.178887593058 (31 December) | 0.178887593058 (this code) |
 
 `python3 -I -B bee/judge/sphere.py` gives the figures of the third column, and `python3 -I -B bee/check_table.py`
-lists the cases for which the table is now below the value `bee/judge/records.tsv` holds: the first four, and cases
-whose task is closed.
+lists the cases for which the table is now below the value `bee/judge/records.tsv` holds: these five, and cases whose
+task is closed.
 
 ## Taking part
 
@@ -76,7 +77,8 @@ The records in `bee/judge/records.tsv` are the values of Henry Cohn's table of s
 (https://spherical-codes.org/): seven of the first twenty from its plain table, read on 2026-12-04, the thirteen
 others, refreshed, and seven of the ten added later from its front page, read on 2026-12-22, and the other three from
 it too, read on 2026-12-30. The first four codes accepted beat the values of 2026-12-04, and the table has
-passed them since; the fifth beats the value of 2026-12-22, which the table still gave on 2026-12-31. The table's data is archived at https://dspace.mit.edu/handle/1721.1/153543; each record is the work of
+passed them since; the fifth beats the value of 2026-12-22, and the table holds it since 2026-12-31,
+credited to its member with this repository's address. The table's data is archived at https://dspace.mit.edu/handle/1721.1/153543; each record is the work of
 the people the table credits for it. This repository holds those numbers only, never the table's codes. A code this
 project accepts is its member's own result; sending it to the table is the project's founder's decision, taken with
 the member.
