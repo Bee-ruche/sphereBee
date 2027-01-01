@@ -37,10 +37,10 @@
 # Rows of the second group refreshed on 2026-12-30, by the same rule: the table had moved past them.
 14	50	126129893912	0.126129893912	from d14/n50
 19	109	153023364851	0.153023364851	from d19/n109
-# The same case refreshed on 2027-01-01, by the same rule: the table had moved past it again.
+# The same case refreshed on 2027-01-02, by the same rule: the table had moved past it again.
 19	111	153408777648	0.153408777648	from d19/n111
-# The rows below: as the front page gave them on 2027-01-01, by the same rule.
-9	72	327983807323	0.327983807323	from d9/n72
+# The rows below: as the front page gave them on 2027-01-02, by the same rule.
+9	72	327177714073	0.327177714073	from d9/n72
 9	74	328655902765	0.328655902765	from d9/n74
 12	74	231423797339	0.231423797339	from d12/n75
 13	144	294252795566	0.294252795566	from d13/n145
